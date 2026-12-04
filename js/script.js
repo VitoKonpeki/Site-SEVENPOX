@@ -1,3 +1,5 @@
+// FLIPCARDS
+
 const cards = document.querySelectorAll(".flip-card");
 
 cards.forEach((card) => {
@@ -13,6 +15,41 @@ cards.forEach((card) => {
             card.click();
         }
     });
+});
+
+
+// IDENTIFICAR SEÇÃO ATUAL NO MENU
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".sidebar nav a");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+            });
+
+            const activeLink = document.querySelector(
+                `.sidebar nav a[href="#${entry.target.id}"]`
+            );
+
+            if (activeLink) {
+                activeLink.classList.add("active");
+            }
+        }
+
+    });
+
+}, {
+    threshold: 0.3
+});
+
+sections.forEach((section) => {
+    observer.observe(section);
 });
 
 // $(function() {

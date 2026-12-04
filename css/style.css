@@ -38,31 +38,279 @@ header {
     z-index: 100;
 }
 
-.logo {
-    color: white;
-    font-size: 25px;
-    font-weight: bold;
-    text-decoration: none;
-}
 
-.logo span {
-    color: #759fe1;
-}
 
-nav {
+/* NAVBAR LATERAL */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    padding: 40px 22px;
+
+    background: linear-gradient(
+        160deg,
+        #1a3561,
+        #122849
+    );
+
     display: flex;
     flex-direction: column;
-    gap: 30px;
+
+    z-index: 100;
+
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo-line {
+    width: 45px;
+    height: 3px;
+
+    margin-top: 10px;
+
+    background: #759fe1;
+    border-radius: 5px;
+}
+
+.logo small {
+    margin-top: 9px;
+
+    color: #cbd9ee;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* LINKS */
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    margin-top: 65px;
     width: 100%;
 }
 
-nav a {
+.sidebar nav a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 48px;
+    padding: 12px 15px;
+
+    color: #dce7f7;
     text-decoration: none;
-    color: #fcfbf4;
-    padding: 35px;
-    font-size: 20px;
-    
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+
+    border-radius: 7px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        padding-left 0.3s ease;
 }
+
+/* INDICADOR LATERAL */
+
+.nav-indicator {
+    width: 4px;
+    height: 0;
+
+    position: absolute;
+    left: 0;
+
+    background: #759fe1;
+    border-radius: 0 5px 5px 0;
+
+    transition: height 0.3s ease;
+}
+
+/* HOVER E LINK ATIVO */
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: #ffffff;
+    background: rgba(117, 159, 225, 0.16);
+    padding-left: 23px;
+}
+
+.sidebar nav a:hover .nav-indicator,
+.sidebar nav a.active .nav-indicator {
+    height: 25px;
+}
+
+/* RODAPÉ DO MENU */
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-footer p {
+    color: #cbd9ee;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* RODAPÉ */
+
+footer {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+
+    background: #122849;
+    color: #ffffff;
+
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer address {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px 35px;
+
+    margin-bottom: 20px;
+
+    font-style: normal;
+}
+
+footer address p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+footer a {
+    color: #759fe1;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer > p {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+
+    color: #cbd9ee;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    footer {
+        margin-left: 0;
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    footer address {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+
+/* CONTEÚDO */
+
+main {
+    margin-left: 250px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+
+        padding: 20px;
+
+        align-items: center;
+    }
+
+    .logo {
+        align-items: center;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        margin-top: 25px;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        min-height: 40px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+        padding-left: 10px;
+    }
+
+    .nav-indicator {
+        display: none;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar nav a,
+    .nav-indicator {
+        transition: none;
+    }
+}
+
 
 /* ANIMAÇÃO DOS LINKS */
 
@@ -271,25 +519,96 @@ main {
 
 /* SOBRE */
 
+
+/* SOBRE A EMPRESA */
+
 .about {
-    background: white;
-    text-align: center;
+    background: #ffffff;
 }
 
-.about p {
-    max-width: 750px;
+.about-content {
+    max-width: 850px;
     margin: 0 auto;
-    color: #1a1223;
-    line-height: 1.8;
 }
 
-section a {
-    text-decoration:none;
+.about-content .section-title {
+    margin-bottom: 30px;
 }
 
-section a:hover {
-    text-decoration: underline;
+.about-content p {
+    color: #475467;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    text-align: justify;
 }
+
+/* MISSÃO, VISÃO E VALORES */
+
+.mvv {
+    background: #eef2f8;
+}
+
+.mvv-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.mvv-card {
+    background: #ffffff;
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #759fe1;
+    box-shadow: 0 5px 18px rgba(26, 53, 97, 0.08);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.mvv-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(26, 53, 97, 0.15);
+}
+
+.mvv-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #1a3561;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.mvv-card h3 {
+    color: #1a3561;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.mvv-card p {
+    color: #667085;
+    line-height: 1.7;
+}
+
+/* RESPONSIVIDADE DOS CARTÕES */
+
+@media (max-width: 900px) {
+    .mvv-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+}
+
 /* CONTATO */
 
 .contact {
